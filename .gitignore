@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Dependencies
 node_modules/
 /.pnp
@@ -25,11 +26,37 @@ junit.xml
 .nyc_output/
 test-results/
 playwright-report/
+=======
+# Angular specific
+/dist/
+/out-tsc/
+/tmp/
+/coverage/
+/e2e/test-output/
+/.angular/
+.angular/
+
+# Node modules and dependency files
+/node_modules/
+/package-lock.json
+/yarn.lock
+
+# Environment files
+/.env
+
+# Angular CLI and build artefacts
+/.angular-cli.json
+/.ng/
+
+# TypeScript cache
+*.tsbuildinfo
+>>>>>>> e899de50f8af73f929b497ed03ac2ac51457083e
 
 # Logs
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+<<<<<<< HEAD
 pnpm-debug.log*
 morgan.log
 *.log
@@ -73,3 +100,5 @@ webpack.records.json
 *.tgz
 *.rar
 *.7z
+=======
+>>>>>>> e899de50f8af73f929b497ed03ac2ac51457083e
