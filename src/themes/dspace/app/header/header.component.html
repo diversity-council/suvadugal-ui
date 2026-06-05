@@ -1,0 +1,31 @@
+<header class="suvadugal-header" id="main-site-header">
+  <div class="suvadugal-header__shell" id="main-site-header-container">
+    <a class="suvadugal-brand" routerLink="/home" [attr.aria-label]="'home.title' | translate">
+      <img id="header-logo"
+           src="assets/images/suvadugal-logo-mark.svg"
+           [attr.alt]="'menu.header.image.logo' | translate"/>
+    </a>
+
+    <ds-search-navbar></ds-search-navbar>
+
+    <a class="suvadugal-comcol" routerLink="/community-list">
+      <span class="fas fa-sitemap" aria-hidden="true"></span>
+      <span>{{ 'menu.section.browse_global_communities_and_collections' | translate }}</span>
+    </a>
+
+    <nav role="navigation" [attr.aria-label]="'nav.user.description' | translate" class="suvadugal-actions" id="header-right">
+      <div role="menubar" class="suvadugal-actions__menus">
+        <ds-lang-switch></ds-lang-switch>
+        <ds-impersonate-navbar></ds-impersonate-navbar>
+        <ds-auth-nav-menu></ds-auth-nav-menu>
+      </div>
+
+      <div id="mobile-navbar-toggler" class="suvadugal-mobile-toggle" *ngIf="(isMobile$ | async)">
+        <button id="navbar-toggler" class="btn" type="button" (click)="toggleNavbar()"
+                [attr.aria-label]="'nav.toggle' | translate" aria-controls="collapsible-mobile-navbar" [attr.aria-expanded]="(isNavBarCollapsed$ | async) !== true">
+          <span class="fas fa-bars fa-fw fa-xl toggler-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420" role="img" aria-label="Performance">
+  <rect width="640" height="420" fill="#fff7e6"/>
+  <rect x="92" y="236" width="456" height="76" rx="8" fill="#102a43"/>
+  <circle cx="246" cy="145" r="48" fill="#d64545"/>
+  <circle cx="394" cy="145" r="48" fill="#2f80a8"/>
+  <path d="M214 236c8-58 26-88 55-88 25 0 42 30 51 88H214Z" fill="#f7c948"/>
+  <path d="M360 236c8-58 26-88 55-88 25 0 42 30 51 88H360Z" fill="#9fb3c8"/>
+  <text x="320" y="370" text-anchor="middle" font-family="Arial, sans-serif" font-size="34" font-weight="700" fill="#102a43">PERFORMANCE</text>
+</svg>

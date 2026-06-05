@@ -1,0 +1,213 @@
+:host {
+  display: block;
+
+  .suvadugal-header {
+    padding: 14px 24px 0;
+    background: #f7f6f2;
+  }
+
+  .suvadugal-header__shell {
+    display: flex;
+    align-items: center;
+    gap: 38px;
+    min-height: 108px;
+    padding: 0 48px;
+    background: #fff;
+    border: 1px solid rgba(15, 23, 42, 0.06);
+    box-shadow: 0 14px 32px rgba(15, 23, 42, 0.12);
+  }
+
+  .suvadugal-brand {
+    display: inline-flex;
+    align-items: center;
+    flex: 0 0 auto;
+  }
+
+  img#header-logo {
+    display: block;
+    width: clamp(184px, 18vw, 230px);
+    height: 70px;
+    object-fit: contain;
+  }
+
+  .suvadugal-comcol {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 56px;
+    padding: 0 20px;
+    border: 1px solid #d8dbe3;
+    border-radius: 8px;
+    background: #fff;
+    color: #050b1f;
+    font-weight: 700;
+    text-decoration: none;
+
+    &:hover,
+    &:focus {
+      border-color: #b77e24;
+      color: #050b1f;
+      text-decoration: none;
+    }
+  }
+
+  .suvadugal-comcol .fas {
+    font-size: 20px;
+  }
+
+  .suvadugal-actions {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    flex: 0 0 auto;
+    min-width: 0;
+  }
+
+  .suvadugal-actions__menus {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    flex: 0 0 auto;
+  }
+
+  .suvadugal-mobile-toggle {
+    display: none;
+  }
+
+  button#navbar-toggler {
+    color: var(--ds-header-icon-color);
+
+    &:hover, &:focus {
+      color: var(--ds-header-icon-color-hover);
+    }
+  }
+
+  ::ng-deep {
+    ds-search-navbar {
+      flex: 1 1 380px;
+      min-width: 230px;
+    }
+
+    ds-search-navbar > div,
+    ds-search-navbar .position-relative,
+    ds-search-navbar form {
+      width: 100%;
+    }
+
+    ds-search-navbar form {
+      position: relative;
+      align-items: center;
+    }
+
+    ds-search-navbar input[type="text"] {
+      position: static !important;
+      display: block !important;
+      width: 100% !important;
+      height: 56px;
+      margin: 0;
+      padding: 0 54px 0 18px !important;
+      border: 1px solid #d8dbe3;
+      border-radius: 8px;
+      background: #fff !important;
+      color: #111827;
+      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    ds-search-navbar .submit-icon {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      color: #030817;
+    }
+
+    ds-lang-switch .navbar-nav > a {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 56px;
+      padding: 0 16px;
+      border: 1px solid #d8dbe3;
+      border-radius: 8px;
+      color: #050b1f;
+      text-decoration: none;
+    }
+
+    ds-lang-switch .navbar-nav > a::after {
+      content: "EN";
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    ds-auth-nav-menu .navbar-nav {
+      margin: 0 !important;
+    }
+
+    ds-auth-nav-menu .dropdownLogin,
+    ds-auth-nav-menu .loginLink {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 56px;
+      padding: 0 20px !important;
+      border-radius: 8px;
+      background: #050b1f;
+      color: #fff !important;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 8px 18px rgba(5, 11, 31, 0.18);
+    }
+
+  }
+
+  @include media-breakpoint-down(md) {
+    .suvadugal-header__shell {
+      flex-wrap: wrap;
+      gap: 18px;
+      min-height: 0;
+      padding: 20px;
+    }
+
+    img#header-logo {
+      width: 190px;
+      height: 58px;
+    }
+
+    .suvadugal-actions {
+      width: 100%;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .suvadugal-actions__menus {
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    ::ng-deep ds-search-navbar {
+      flex: 1 1 100%;
+    }
+  }
+
+  @include media-breakpoint-down(sm) {
+    .suvadugal-header {
+      padding: 10px;
+    }
+
+    .suvadugal-header__shell {
+      padding: 16px;
+    }
+
+    .suvadugal-comcol,
+    ::ng-deep ds-lang-switch .navbar-nav > a,
+    ::ng-deep ds-auth-nav-menu .dropdownLogin,
+    ::ng-deep ds-auth-nav-menu .loginLink {
+      min-height: 48px;
+      padding: 0 14px !important;
+    }
+  }
+}

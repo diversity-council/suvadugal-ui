@@ -1,0 +1,12 @@
+{
+  // DSpace default: "All of DSpace"
+  "menu.section.browse_global": "Browse DSpace",
+  "menu.section.browse_global_by_artform": "By Art Forms",
+  "menu.section.browse_global_by_artist": "By Artists",
+  "menu.section.browse_global_by_instrument": "By Instruments",
+  "menu.section.browse_global_by_performance": "By Performances",
+  "menu.section.browse_global_by_eventspace": "By Event Spaces",
+
+  // DSpace default: "DSpace Angular :: "
+  "repository.title.prefix": "DSpace :: ",
+}
