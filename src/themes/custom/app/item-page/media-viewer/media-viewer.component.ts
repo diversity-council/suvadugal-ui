@@ -6,6 +6,7 @@ import { Component } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 
 import { MediaViewerComponent as BaseComponent } from '../../../../../app/item-page/media-viewer/media-viewer.component';
+import { ThemedMediaViewer3dComponent } from '../../../../../app/item-page/media-viewer/media-viewer-3d/themed-media-viewer-3d.component';
 import { ThemedMediaViewerImageComponent } from '../../../../../app/item-page/media-viewer/media-viewer-image/themed-media-viewer-image.component';
 import { ThemedMediaViewerVideoComponent } from '../../../../../app/item-page/media-viewer/media-viewer-video/themed-media-viewer-video.component';
 import { ThemedLoadingComponent } from '../../../../../app/shared/loading/themed-loading.component';
@@ -24,6 +25,7 @@ import { ThemedThumbnailComponent } from '../../../../../app/thumbnail/themed-th
     ThemedThumbnailComponent,
     AsyncPipe,
     NgIf,
+    ThemedMediaViewer3dComponent,
     ThemedMediaViewerVideoComponent,
     TranslateModule,
     ThemedLoadingComponent,

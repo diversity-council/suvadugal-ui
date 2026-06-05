@@ -1,0 +1,36 @@
+.media-viewer-3d {
+  position: relative;
+  width: 100%;
+  min-height: 28rem;
+  overflow: hidden;
+  background: #f7f8fa;
+  border: 1px solid #dee2e6;
+}
+
+.media-viewer-3d__canvas {
+  width: 100%;
+  min-height: 28rem;
+}
+
+.media-viewer-3d__canvas canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.media-viewer-3d__status {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  padding: 0.5rem 0.75rem;
+  color: #212529;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid #dee2e6;
+  transform: translate(-50%, -50%);
+}
+
+.media-viewer-3d__status--error {
+  color: #721c24;
+  background: #f8d7da;
+  border-color: #f5c6cb;
+}

@@ -1,0 +1,5 @@
+<div class="media-viewer-3d">
+  <div #canvasContainer class="media-viewer-3d__canvas"></div>
+  <div *ngIf="isLoading" class="media-viewer-3d__status">Loading 3D model...</div>
+  <div *ngIf="errorMessage" class="media-viewer-3d__status media-viewer-3d__status--error">{{ errorMessage }}</div>
+</div>

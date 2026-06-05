@@ -43,6 +43,7 @@ import { followLink } from '../../shared/utils/follow-link-config.model';
 import { VarDirective } from '../../shared/utils/var.directive';
 import { ItemPreviewThumbnailService } from '../../thumbnail/item-preview-thumbnail.service';
 import { ThemedThumbnailComponent } from '../../thumbnail/themed-thumbnail.component';
+import { ThemedMediaViewer3dComponent } from './media-viewer-3d/themed-media-viewer-3d.component';
 import { ThemedMediaViewerImageComponent } from './media-viewer-image/themed-media-viewer-image.component';
 import { ThemedMediaViewerVideoComponent } from './media-viewer-video/themed-media-viewer-video.component';
 
@@ -58,6 +59,7 @@ import { ThemedMediaViewerVideoComponent } from './media-viewer-video/themed-med
     ThemedThumbnailComponent,
     AsyncPipe,
     NgIf,
+    ThemedMediaViewer3dComponent,
     ThemedMediaViewerVideoComponent,
     TranslateModule,
     ThemedLoadingComponent,
@@ -100,6 +102,7 @@ export class MediaViewerComponent implements OnDestroy, OnInit {
     const types: string[] = [
       ...(this.mediaOptions.image ? ['image'] : []),
       ...(this.mediaOptions.video ? ['audio', 'video'] : []),
+      'model',
     ];
     this.thumbnail$ = this.itemPreviewThumbnailService.resolve(this.item);
     this.subs.push(this.loadRemoteData('ORIGINAL').subscribe((bitstreamsRD: RemoteData<PaginatedList<Bitstream>>) => {
@@ -114,7 +117,7 @@ export class MediaViewerComponent implements OnDestroy, OnInit {
               switchMap((format: BitstreamFormat) => this.createMediaViewerItem(bitstream, format)),
             )
             .subscribe((mediaItem: MediaViewerItem) => {
-              if (types.includes(mediaItem.format)) {
+              if (types.includes(mediaItem.format) || this.isModelMediaItem(mediaItem)) {
                 this.mediaList$.next([...this.mediaList$.getValue(), mediaItem]);
               } else if (mediaItem.mimetype === 'text/vtt') {
                 this.captions$.next([...this.captions$.getValue(), bitstream]);
@@ -164,12 +167,33 @@ export class MediaViewerComponent implements OnDestroy, OnInit {
       map((thumbnailHref: string | null) => {
         const mediaItem = new MediaViewerItem();
         mediaItem.bitstream = original;
-        mediaItem.format = format.mimetype.split('/')[0];
+        mediaItem.format = this.getMediaFormat(original, format);
         mediaItem.mimetype = format.mimetype;
         mediaItem.thumbnail = thumbnailHref;
         return mediaItem;
       }),
     );
+  }
+
+  isModelMediaItem(mediaItem: MediaViewerItem): boolean {
+    const bitstreamName = mediaItem.bitstream?.name?.toLowerCase() || '';
+    return mediaItem.format === 'model' ||
+      ['model/gltf-binary', 'model/gltf+json'].includes(mediaItem.mimetype) ||
+      bitstreamName.endsWith('.glb') ||
+      bitstreamName.endsWith('.gltf');
+  }
+
+  private getMediaFormat(original: Bitstream, format: BitstreamFormat): string {
+    const mimetype = format.mimetype || '';
+    const bitstreamName = original?.name?.toLowerCase() || '';
+    if (
+      mimetype.startsWith('model/') ||
+      bitstreamName.endsWith('.glb') ||
+      bitstreamName.endsWith('.gltf')
+    ) {
+      return 'model';
+    }
+    return mimetype.split('/')[0];
   }
 
   private resolveBitstreamThumbnail(original: Bitstream): Observable<string | null> {
