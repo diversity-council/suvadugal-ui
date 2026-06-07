@@ -1,0 +1,30 @@
+<ng-container *ngVar="mediaList$ | async as mediaList">
+  <ds-loading
+    *ngIf="isLoading"
+    message="{{ 'loading.default' | translate }}"
+    [showMessage]="false"
+  ></ds-loading>
+  <div class="media-viewer" *ngIf="!isLoading">
+    <ng-container *ngIf="mediaList.length > 0; else showThumbnail">
+      <ng-container *ngVar="mediaOptions.video && ['audio', 'video'].includes(mediaList[0]?.format) as showVideo">
+        <ng-container *ngVar="mediaOptions.image && mediaList[0]?.format === 'image' as showImage">
+          <ng-container *ngVar="mediaList[0]?.format === 'model' as showModel">
+            <ds-media-viewer-3d *ngIf="showModel" [media]="mediaList[0]"></ds-media-viewer-3d>
+            <ds-media-viewer-video *ngIf="showVideo" [medias]="mediaList" [captions]="captions$ | async"></ds-media-viewer-video>
+            <ds-media-viewer-image *ngIf="showImage" [images]="mediaList"></ds-media-viewer-image>
+            <ng-container *ngIf="showImage || showVideo || showModel; else showThumbnail"></ng-container>
+          </ng-container>
+        </ng-container>
+      </ng-container>
+    </ng-container>
+  </div>
+  <ng-template #showThumbnail>
+    <ds-media-viewer-image *ngIf="mediaOptions.image && mediaOptions.video"
+      [image]="(thumbnail$ | async)?._links.content.href || thumbnailPlaceholder"
+      [preview]="false"
+    ></ds-media-viewer-image>
+    <ds-thumbnail *ngIf="!(mediaOptions.image && mediaOptions.video)"
+                  [thumbnail]="thumbnail$ | async">
+    </ds-thumbnail>
+  </ng-template>
+</ng-container>

@@ -33,11 +33,23 @@ import { MediaViewerItem } from '../../../core/shared/media-viewer-item.model';
 export class MediaViewer3dComponent implements AfterViewInit, OnChanges, OnDestroy {
   @Input() media: MediaViewerItem;
 
+  @ViewChild('viewer', { static: true }) viewer: ElementRef<HTMLDivElement>;
+
   @ViewChild('canvasContainer', { static: true }) canvasContainer: ElementRef<HTMLDivElement>;
+
+  brightness = 1;
+
+  enablePan = true;
+
+  enableRotate = true;
 
   isLoading = false;
 
+  isFullscreen = false;
+
   errorMessage: string;
+
+  private ambientLight: THREE.AmbientLight;
 
   private animationFrameId: number;
 
@@ -46,6 +58,12 @@ export class MediaViewer3dComponent implements AfterViewInit, OnChanges, OnDestr
   private controls: OrbitControls;
 
   private currentModel: THREE.Object3D;
+
+  private directionalLight: THREE.DirectionalLight;
+
+  private initialCameraPosition: THREE.Vector3;
+
+  private initialControlsTarget: THREE.Vector3;
 
   private mixer: THREE.AnimationMixer;
 
@@ -89,6 +107,67 @@ export class MediaViewer3dComponent implements AfterViewInit, OnChanges, OnDestr
   @HostListener('window:resize')
   onWindowResize(): void {
     this.resizeRenderer();
+  }
+
+  @HostListener('document:fullscreenchange')
+  onFullscreenChange(): void {
+    if (!this.isBrowser()) {
+      return;
+    }
+
+    this.isFullscreen = document.fullscreenElement === this.viewer?.nativeElement;
+    setTimeout(() => this.resizeRenderer());
+  }
+
+  onBrightnessChange(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    this.brightness = Number(input.value);
+    this.updateBrightness();
+  }
+
+  resetView(): void {
+    if (!this.camera || !this.controls || !this.initialCameraPosition || !this.initialControlsTarget) {
+      return;
+    }
+
+    this.camera.position.copy(this.initialCameraPosition);
+    this.controls.target.copy(this.initialControlsTarget);
+    this.camera.updateProjectionMatrix();
+    this.controls.update();
+  }
+
+  toggleFullscreen(): void {
+    if (!this.isBrowser() || !this.viewer) {
+      return;
+    }
+
+    if (document.fullscreenElement === this.viewer.nativeElement) {
+      document.exitFullscreen();
+    } else {
+      this.viewer.nativeElement.requestFullscreen();
+    }
+  }
+
+  togglePan(): void {
+    this.enablePan = !this.enablePan;
+    if (this.controls) {
+      this.controls.enablePan = this.enablePan;
+    }
+  }
+
+  toggleRotate(): void {
+    this.enableRotate = !this.enableRotate;
+    if (this.controls) {
+      this.controls.enableRotate = this.enableRotate;
+    }
+  }
+
+  zoomIn(): void {
+    this.zoom(0.8);
+  }
+
+  zoomOut(): void {
+    this.zoom(1.25);
   }
 
   private animate = (): void => {
@@ -138,6 +217,8 @@ export class MediaViewer3dComponent implements AfterViewInit, OnChanges, OnDestr
     this.camera.far = fitDistance * 100;
     this.camera.updateProjectionMatrix();
     this.controls.update();
+    this.initialCameraPosition = this.camera.position.clone();
+    this.initialControlsTarget = this.controls.target.clone();
   }
 
   private getModelUrl(): string {
@@ -169,12 +250,13 @@ export class MediaViewer3dComponent implements AfterViewInit, OnChanges, OnDestr
     this.controls.enableDamping = true;
     this.controls.dampingFactor = 0.08;
 
-    const ambientLight = new THREE.AmbientLight(0xffffff, 1.8);
-    this.scene.add(ambientLight);
+    this.ambientLight = new THREE.AmbientLight(0xffffff, 1.8);
+    this.scene.add(this.ambientLight);
 
-    const directionalLight = new THREE.DirectionalLight(0xffffff, 2);
-    directionalLight.position.set(4, 6, 8);
-    this.scene.add(directionalLight);
+    this.directionalLight = new THREE.DirectionalLight(0xffffff, 2);
+    this.directionalLight.position.set(4, 6, 8);
+    this.scene.add(this.directionalLight);
+    this.updateBrightness();
   }
 
   private isBrowser(): boolean {
@@ -221,5 +303,30 @@ export class MediaViewer3dComponent implements AfterViewInit, OnChanges, OnDestr
     this.camera.aspect = container.clientWidth / container.clientHeight;
     this.camera.updateProjectionMatrix();
     this.renderer.setSize(container.clientWidth, container.clientHeight);
+  }
+
+  private updateBrightness(): void {
+    if (this.ambientLight) {
+      this.ambientLight.intensity = 1.8 * this.brightness;
+    }
+    if (this.directionalLight) {
+      this.directionalLight.intensity = 2 * this.brightness;
+    }
+  }
+
+  private zoom(distanceMultiplier: number): void {
+    if (!this.camera || !this.controls) {
+      return;
+    }
+
+    const offset = this.camera.position.clone().sub(this.controls.target);
+    const distance = offset.length();
+    const nextDistance = THREE.MathUtils.clamp(distance * distanceMultiplier, 0.05, 100000);
+
+    this.camera.position.copy(
+      this.controls.target.clone().add(offset.normalize().multiplyScalar(nextDistance)),
+    );
+    this.camera.updateProjectionMatrix();
+    this.controls.update();
   }
 }

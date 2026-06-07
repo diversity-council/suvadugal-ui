@@ -1,0 +1,231 @@
+:host {
+  display: block;
+}
+
+.suvadugal-header {
+  background: transparent;
+}
+
+.suvadugal-header__shell {
+  display: flex;
+  align-items: center;
+  gap: 38px;
+  min-height: 108px;
+  padding: 0 48px;
+  background: #fffdf8;
+  border: 1px solid rgba(183, 126, 36, 0.2);
+  box-shadow: 0 14px 32px rgba(31, 41, 55, 0.11);
+}
+
+.suvadugal-brand {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+}
+
+.suvadugal-brand img {
+  display: block;
+  width: clamp(126px, 12vw, 150px);
+  height: 92px;
+  object-fit: contain;
+}
+
+.suvadugal-nav {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.suvadugal-browse {
+  flex: 0 0 auto;
+}
+
+.suvadugal-browse__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 56px;
+  padding: 0 20px;
+  border: 1px solid #dfd2ba;
+  border-radius: 8px;
+  background: #fff;
+  color: #17252b;
+  font-weight: 700;
+}
+
+.suvadugal-browse__button::after {
+  margin-left: 4px;
+}
+
+.suvadugal-browse__button .fas {
+  font-size: 20px;
+}
+
+.suvadugal-browse__menu {
+  margin-top: 8px;
+  padding: 8px;
+  border: 1px solid #dfd2ba;
+  border-radius: 8px;
+  box-shadow: 0 14px 28px rgba(15, 23, 42, 0.14);
+}
+
+.suvadugal-browse__menu .dropdown-item {
+  border-radius: 6px;
+  color: #17252b;
+  font-weight: 600;
+}
+
+.suvadugal-mobile-toggle {
+  display: none;
+}
+
+.navbar-toggler {
+  border: 0;
+  color: #17252b;
+}
+
+:host ::ng-deep {
+  ds-search-navbar {
+    flex: 1 1 380px;
+    min-width: 230px;
+  }
+
+  ds-search-navbar > div,
+  ds-search-navbar .position-relative,
+  ds-search-navbar form {
+    width: 100%;
+  }
+
+  ds-search-navbar form {
+    position: relative;
+    align-items: center;
+  }
+
+  ds-search-navbar input[type="text"] {
+    position: static !important;
+    display: block !important;
+    width: 100% !important;
+    height: 56px;
+    margin: 0;
+    padding: 0 54px 0 18px !important;
+    border: 1px solid #dfd2ba;
+    border-radius: 8px;
+    background: #fff !important;
+    color: #17252b;
+    box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04);
+  }
+
+  ds-search-navbar .submit-icon {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    color: #17252b;
+  }
+
+  ds-search-navbar .submit-icon em {
+    font-size: 20px;
+  }
+
+  ds-lang-switch .navbar-nav > a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 56px;
+    padding: 0 16px;
+    border: 1px solid #dfd2ba;
+    border-radius: 8px;
+    color: #17252b;
+    text-decoration: none;
+  }
+
+  ds-lang-switch .navbar-nav > a::after {
+    content: "EN";
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  ds-lang-switch .navbar-nav > a::before {
+    content: "";
+    order: 3;
+    margin-left: 4px;
+    border-top: 5px solid currentColor;
+    border-right: 4px solid transparent;
+    border-left: 4px solid transparent;
+  }
+
+  ds-auth-nav-menu .navbar-nav {
+    margin: 0 !important;
+  }
+
+  ds-auth-nav-menu .dropdownLogin,
+  ds-auth-nav-menu .loginLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 56px;
+    padding: 0 20px !important;
+    border-radius: 8px;
+    background: #17252b;
+    color: #fff !important;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 8px 18px rgba(23, 37, 43, 0.18);
+  }
+
+  ds-auth-nav-menu .dropdownLogin::before,
+  ds-auth-nav-menu .loginLink::before {
+    content: "\f007";
+    font: var(--fa-font-solid);
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .suvadugal-header__shell {
+    flex-wrap: wrap;
+    gap: 18px;
+    min-height: 0;
+    padding: 20px;
+  }
+
+  .suvadugal-brand img {
+    width: 126px;
+    height: 76px;
+  }
+
+  .suvadugal-nav {
+    width: 100%;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  :host ::ng-deep ds-search-navbar {
+    flex: 1 1 100%;
+  }
+}
+
+@media (max-width: 575.98px) {
+  :host {
+    margin: 0;
+  }
+
+  .suvadugal-header__shell {
+    padding: 16px;
+  }
+
+  :host ::ng-deep {
+    .suvadugal-browse__button,
+    ds-lang-switch .navbar-nav > a,
+    ds-auth-nav-menu .dropdownLogin,
+    ds-auth-nav-menu .loginLink {
+      min-height: 48px;
+      padding: 0 14px !important;
+    }
+  }
+}

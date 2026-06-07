@@ -1,0 +1,10 @@
+:host {
+  display: block;
+  padding: 14px 24px 0;
+  background: #f7f7f5;
+}
+
+#header-navbar-wrapper {
+  position: relative;
+  z-index: var(--ds-nav-z-index);
+}

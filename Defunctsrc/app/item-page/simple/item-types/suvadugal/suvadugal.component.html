@@ -1,0 +1,130 @@
+<ds-results-back-button *ngIf="showBackButton$ | async" [back]="back"></ds-results-back-button>
+
+<article class="suvadugal-page">
+  <nav class="suvadugal-breadcrumb" aria-label="breadcrumb">
+    <span>{{ 'item.page.suvadugal.breadcrumb.collections' | translate }}</span>
+    <span aria-hidden="true">/</span>
+    <span>{{ entityType }}</span>
+    <span aria-hidden="true">/</span>
+    <strong>{{ title }}</strong>
+  </nav>
+
+  <header class="suvadugal-header">
+    <div class="suvadugal-header__title">
+      <span class="suvadugal-kicker">{{ entityType }}</span>
+      <h1>{{ title }}</h1>
+      <p *ngIf="alternativeNames.length > 0">{{ alternativeNames.join(', ') }}</p>
+    </div>
+
+    <div class="suvadugal-header__actions">
+      <span class="suvadugal-access">{{ accessStatus }}</span>
+      <ds-dso-edit-menu></ds-dso-edit-menu>
+    </div>
+  </header>
+
+  <section class="suvadugal-summary" *ngIf="summaryFacts.length > 0">
+    <div class="suvadugal-summary__item" *ngFor="let fact of summaryFacts">
+      <span>{{ fact.label | translate }}</span>
+      <strong>{{ fact.value }}</strong>
+    </div>
+  </section>
+
+  <div class="suvadugal-layout">
+    <main class="suvadugal-main">
+      <section class="suvadugal-abstract-card" *ngIf="abstract">
+        <h2>{{ 'item.page.suvadugal.section.abstract' | translate }}</h2>
+        <p>{{ abstract }}</p>
+      </section>
+
+      <section class="suvadugal-media-block" *ngIf="iiifEnabled">
+        <ds-mirador-viewer *ngIf="iiifEnabled"
+                           id="iiif-viewer"
+                           [object]="object"
+                           [searchable]="iiifSearchEnabled"
+                           [query]="iiifQuery$ | async">
+        </ds-mirador-viewer>
+      </section>
+
+      <section class="suvadugal-narrative__block" *ngFor="let section of narrativeSections">
+        <h2>{{ section.label | translate }}</h2>
+        <p>{{ section.value }}</p>
+      </section>
+
+      <section class="suvadugal-note-card" *ngIf="narrativeTags.length > 0">
+        <h2>{{ 'item.page.suvadugal.section.themes' | translate }}</h2>
+        <div class="suvadugal-chip-list">
+          <span *ngFor="let tag of narrativeTags">{{ tag }}</span>
+        </div>
+      </section>
+
+    </main>
+
+    <aside class="suvadugal-sidebar">
+      <section class="suvadugal-sidebar-player" *ngIf="mediaViewer.image || mediaViewer.video">
+        <ds-media-viewer [item]="object"></ds-media-viewer>
+      </section>
+
+      <section class="suvadugal-side-panel suvadugal-files-sidebar" *ngIf="hasBitstreams$ | async">
+        <h2>{{ 'item.page.suvadugal.section.media-files' | translate }}</h2>
+        <ds-item-page-file-section [item]="object"></ds-item-page-file-section>
+      </section>
+
+      <ng-container *ngFor="let group of relationGroups">
+        <ng-container *ngIf="group.itemsRD$ | async as itemsRD">
+          <section class="suvadugal-side-panel" *ngIf="itemsRD?.payload?.page?.length > 0">
+            <h2>{{ group.label | translate }}</h2>
+
+            <a class="suvadugal-related-card"
+               *ngFor="let item of itemsRD.payload.page"
+               [routerLink]="[getRoute(item)]">
+              <div class="suvadugal-related-card__thumb">
+                <ds-thumbnail [thumbnail]="item?.thumbnail | async"
+                              [defaultImage]="getEntityIcon(item.firstMetadataValue('dspace.entity.type') || 'Suvadugal')"
+                              [alt]="'thumbnail.default.alt'"
+                              [placeholder]="'thumbnail.default.placeholder'"
+                              [limitWidth]="false">
+                </ds-thumbnail>
+              </div>
+              <div class="suvadugal-related-card__body">
+                <span class="suvadugal-related-card__initial">{{ getInitial(item) }}</span>
+                <div>
+                  <strong>{{ getItemTitle(item) }}</strong>
+                  <span>{{ getCaption(item) }}</span>
+                </div>
+              </div>
+            </a>
+          </section>
+        </ng-container>
+      </ng-container>
+
+      <section class="suvadugal-side-panel" *ngIf="heroFacts.length > 0">
+        <h2>{{ 'item.page.suvadugal.section.context' | translate }}</h2>
+        <div class="suvadugal-detail" *ngFor="let fact of heroFacts">
+          <span>{{ fact.label | translate }}</span>
+          <strong>{{ fact.value }}</strong>
+        </div>
+      </section>
+
+      <section class="suvadugal-side-panel" *ngFor="let group of recordFactGroups">
+        <h2>{{ group.title | translate }}</h2>
+        <div class="suvadugal-detail" *ngFor="let fact of group.facts">
+          <span>{{ fact.label | translate }}</span>
+          <strong>{{ fact.value }}</strong>
+        </div>
+      </section>
+
+      <section class="suvadugal-side-panel suvadugal-citation" *ngIf="hasCitationData()">
+        <h2>{{ 'item.page.suvadugal.section.citation-references' | translate }}</h2>
+        <p class="suvadugal-apa-citation">{{ apaCitation }}</p>
+        <a class="btn btn-outline-primary btn-sm" [routerLink]="[itemPageRoute + '/full']">
+          {{ 'item.page.suvadugal.full-metadata' | translate }}
+        </a>
+      </section>
+
+      <section class="suvadugal-side-panel">
+        <h2>{{ 'item.page.suvadugal.section.collections' | translate }}</h2>
+        <ds-item-page-collections [item]="object"></ds-item-page-collections>
+      </section>
+    </aside>
+  </div>
+</article>

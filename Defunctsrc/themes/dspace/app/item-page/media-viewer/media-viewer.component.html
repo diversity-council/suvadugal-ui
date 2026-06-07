@@ -1,0 +1,136 @@
+<ng-container *ngVar="mediaList$ | async as mediaList">
+  <ds-loading
+    *ngIf="isLoading"
+    message="{{ 'loading.default' | translate }}"
+    [showMessage]="false"
+  ></ds-loading>
+
+  <div class="suvadugal-media-viewer" *ngIf="!isLoading">
+    <ng-container *ngIf="hasDisplayableMedia(mediaList); else showThumbnail">
+      <ng-container *ngVar="getImageItems(mediaList) as imageItems">
+        <ng-container *ngVar="getModelItems(mediaList) as modelItems">
+          <ng-container *ngVar="getAudioItems(mediaList) as audioItems">
+            <ng-container *ngVar="getVideoItems(mediaList) as videoItems">
+              <section class="media-panel" *ngIf="imageItems.length > 0 || modelItems.length > 0">
+                <div class="media-panel__header">
+                  <h2>Visual Representation</h2>
+                  <div class="media-tabs" *ngIf="imageItems.length > 0 && modelItems.length > 0">
+                    <button
+                      type="button"
+                      class="media-tabs__button"
+                      [class.media-tabs__button--active]="isActiveRepresentation('image', mediaList)"
+                      (click)="setActiveRepresentation('image')"
+                    >
+                      Image
+                    </button>
+                    <button
+                      type="button"
+                      class="media-tabs__button"
+                      [class.media-tabs__button--active]="isActiveRepresentation('model', mediaList)"
+                      (click)="setActiveRepresentation('model')"
+                    >
+                      3D Model
+                    </button>
+                  </div>
+                </div>
+
+                <div
+                  class="media-panel__body media-panel__body--interactive"
+                  role="button"
+                  tabindex="0"
+                  (click)="openFullscreen(isActiveRepresentation('model', mediaList) ? 'model' : 'image')"
+                  (keydown.enter)="openFullscreen(isActiveRepresentation('model', mediaList) ? 'model' : 'image')"
+                  (keydown.space)="openFullscreen(isActiveRepresentation('model', mediaList) ? 'model' : 'image'); $event.preventDefault()"
+                >
+                  <button
+                    type="button"
+                    class="media-expand"
+                    (click)="openFullscreen(isActiveRepresentation('model', mediaList) ? 'model' : 'image'); $event.stopPropagation()"
+                    aria-label="Open fullscreen"
+                  >
+                    <i class="fas fa-expand" aria-hidden="true"></i>
+                  </button>
+                  <ds-media-viewer-image
+                    *ngIf="isActiveRepresentation('image', mediaList)"
+                    [images]="imageItems"
+                  ></ds-media-viewer-image>
+                  <ds-media-viewer-3d
+                    *ngIf="isActiveRepresentation('model', mediaList)"
+                    [media]="modelItems[0]"
+                  ></ds-media-viewer-3d>
+                </div>
+              </section>
+
+              <div
+                class="media-fullscreen"
+                *ngIf="fullscreenRepresentation"
+                role="dialog"
+                aria-modal="true"
+                (click)="closeFullscreen()"
+              >
+                <button
+                  type="button"
+                  class="media-fullscreen__close"
+                  (click)="closeFullscreen(); $event.stopPropagation()"
+                  aria-label="Close fullscreen"
+                >
+                  <i class="fas fa-times" aria-hidden="true"></i>
+                </button>
+
+                <div class="media-fullscreen__content" (click)="$event.stopPropagation()">
+                  <img
+                    *ngIf="fullscreenRepresentation === 'image'"
+                    class="media-fullscreen__image"
+                    [src]="getImageUrl(imageItems[0])"
+                    [alt]="imageItems[0]?.bitstream?.name || ''"
+                  />
+                  <ds-media-viewer-3d
+                    *ngIf="fullscreenRepresentation === 'model'"
+                    class="media-fullscreen__model"
+                    [media]="modelItems[0]"
+                  ></ds-media-viewer-3d>
+                </div>
+              </div>
+
+              <section class="media-panel media-panel--audio" *ngIf="audioItems.length > 0">
+                <div class="media-panel__header">
+                  <h2>Associated Audio</h2>
+                </div>
+                <div class="audio-list">
+                  <div class="audio-item" *ngFor="let audioItem of audioItems">
+                    <div class="audio-item__name">{{ audioItem.bitstream.name }}</div>
+                    <audio
+                      class="audio-item__control"
+                      [src]="audioItem.bitstream._links.content.href"
+                      preload="none"
+                      controls
+                    ></audio>
+                  </div>
+                </div>
+              </section>
+
+              <section class="media-panel media-panel--video" *ngIf="videoItems.length > 0">
+                <ds-media-viewer-video
+                  [medias]="videoItems"
+                  [captions]="captions$ | async"
+                ></ds-media-viewer-video>
+              </section>
+            </ng-container>
+          </ng-container>
+        </ng-container>
+      </ng-container>
+    </ng-container>
+  </div>
+
+  <ng-template #showThumbnail>
+    <ds-media-viewer-image
+      *ngIf="mediaOptions.image && mediaOptions.video"
+      [image]="(thumbnail$ | async)?._links.content.href || thumbnailPlaceholder"
+      [preview]="false"
+    ></ds-media-viewer-image>
+    <ds-thumbnail
+      *ngIf="!(mediaOptions.image && mediaOptions.video)"
+      [thumbnail]="thumbnail$ | async"
+    ></ds-thumbnail>
+  </ng-template>
+</ng-container>

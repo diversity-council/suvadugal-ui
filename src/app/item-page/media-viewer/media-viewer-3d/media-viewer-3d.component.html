@@ -1,5 +1,114 @@
-<div class="media-viewer-3d">
+<div #viewer class="media-viewer-3d">
+
+  <!-- 3D canvas area -->
   <div #canvasContainer class="media-viewer-3d__canvas"></div>
-  <div *ngIf="isLoading" class="media-viewer-3d__status">Loading 3D model...</div>
-  <div *ngIf="errorMessage" class="media-viewer-3d__status media-viewer-3d__status--error">{{ errorMessage }}</div>
+
+  <label class="media-viewer-3d__brightness" aria-label="Adjust brightness">
+    <span class="media-viewer-3d__brightness-label media-viewer-3d__brightness-label--top">
+      <i class="fas fa-sun" aria-hidden="true"></i>
+      <span>Brighter</span>
+    </span>
+    <input
+      class="media-viewer-3d__brightness-slider"
+      type="range"
+      min="0.3"
+      max="2"
+      step="0.1"
+      [value]="brightness"
+      (input)="onBrightnessChange($event)"
+      aria-label="Adjust brightness"
+    />
+    <span class="media-viewer-3d__brightness-label media-viewer-3d__brightness-label--bottom">
+      <i class="fas fa-moon" aria-hidden="true"></i>
+    </span>
+  </label>
+
+  <div class="media-viewer-3d__toolbar" aria-label="3D model controls">
+    <button
+      type="button"
+      class="media-viewer-3d__button"
+      (click)="zoomOut()"
+      aria-label="Zoom out"
+      title="Zoom out"
+    >
+      <i class="media-viewer-3d__button-icon fas fa-search-minus" aria-hidden="true"></i>
+    </button>
+
+    <button
+      type="button"
+      class="media-viewer-3d__button"
+      (click)="zoomIn()"
+      aria-label="Zoom in"
+      title="Zoom in"
+    >
+      <i class="media-viewer-3d__button-icon fas fa-search-plus" aria-hidden="true"></i>
+    </button>
+
+    <button
+      type="button"
+      class="media-viewer-3d__button"
+      (click)="resetView()"
+      aria-label="Reset view"
+      title="Reset view"
+    >
+      <i class="media-viewer-3d__button-icon fas fa-sync-alt" aria-hidden="true"></i>
+    </button>
+
+    <button
+      type="button"
+      class="media-viewer-3d__button"
+      [attr.aria-pressed]="enableRotate"
+      (click)="toggleRotate()"
+      aria-label="Rotate model"
+      title="Rotate"
+    >
+      <i class="media-viewer-3d__button-icon fas fa-rotate-right" aria-hidden="true"></i>
+    </button>
+
+    <button
+      type="button"
+      class="media-viewer-3d__button"
+      [attr.aria-pressed]="enablePan"
+      (click)="togglePan()"
+      aria-label="Pan model"
+      title="Pan"
+    >
+      <i class="media-viewer-3d__button-icon fas fa-hand" aria-hidden="true"></i>
+    </button>
+
+    <button
+      type="button"
+      class="media-viewer-3d__button"
+      (click)="toggleFullscreen()"
+      aria-label="Enter fullscreen"
+      [title]="isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'"
+    >
+      <i
+        class="media-viewer-3d__button-icon fas"
+        [class.fa-expand]="!isFullscreen"
+        [class.fa-compress]="isFullscreen"
+        aria-hidden="true"
+      ></i>
+    </button>
+  </div>
+
+  <!-- Loading state -->
+  <div
+    *ngIf="isLoading"
+    class="media-viewer-3d__status"
+    role="status"
+    aria-live="polite"
+  >
+    Loading 3D model…
+  </div>
+
+  <!-- Error state -->
+  <div
+    *ngIf="errorMessage"
+    class="media-viewer-3d__status media-viewer-3d__status--error"
+    role="alert"
+  >
+    {{ errorMessage }}
+  </div>
+
 </div>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420" role="img" aria-label="Artist profile">
+  <rect width="640" height="420" fill="#f0f4f8"/>
+  <circle cx="320" cy="139" r="70" fill="#2f80a8"/>
+  <path d="M185 311c19-72 64-108 135-108s116 36 135 108H185Z" fill="#102a43"/>
+  <path d="M244 306c34-24 59-36 76-36s42 12 76 36H244Z" fill="#f7c948"/>
+  <text x="320" y="370" text-anchor="middle" font-family="Arial, sans-serif" font-size="34" font-weight="700" fill="#102a43">ARTIST</text>
+</svg>
